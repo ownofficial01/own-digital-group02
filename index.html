@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OWN DIGITAL GROUP | Student Assistant</title>
+<style>
+:root{--navy:#102a50;--green:#159447;--gold:#d7a928;--bg:#f3f6fa;--ink:#17243a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+.wrap{max-width:900px;margin:28px auto;padding:16px}.brand{background:linear-gradient(135deg,#102a50,#164d43);color:white;border-radius:22px;padding:24px;box-shadow:0 12px 30px #102a5020}
+.brand h1{margin:0 0 8px;font-size:clamp(22px,4vw,32px)}.brand p{margin:0;color:#e4edf7}.tag{color:#f2cf63;font-weight:bold;letter-spacing:1px;font-size:12px}
+.layout{display:grid;grid-template-columns:1fr 1.2fr;gap:16px;margin-top:16px}.panel,.chat{background:white;border-radius:18px;padding:20px;box-shadow:0 6px 22px #102a5010}
+h2{font-size:18px;margin:0 0 14px}.plan{border:1px solid #e4eaf0;border-radius:13px;padding:13px;margin:10px 0}.plan strong{display:block;color:var(--navy);margin-bottom:5px}.price{font-weight:bold;color:var(--green)}.muted{color:#66758a;font-size:13px;line-height:1.5}
+.chat{display:flex;flex-direction:column;min-height:560px}.messages{flex:1;overflow:auto;max-height:440px;padding:2px}.bubble{padding:11px 13px;border-radius:14px;margin:9px 0;max-width:90%;line-height:1.45;font-size:14px;white-space:pre-wrap}.bot{background:#eef3f8;border-bottom-left-radius:4px}.user{background:#e3f6e9;margin-left:auto;border-bottom-right-radius:4px}.quick{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}.quick button,.send{border:0;border-radius:10px;padding:10px 12px;background:var(--navy);color:white;cursor:pointer;font-weight:bold}.quick button{background:#e9f1fa;color:var(--navy);border:1px solid #d8e4f0}.composer{display:flex;gap:8px;margin-top:12px}.composer input{min-width:0;flex:1;border:1px solid #d7e0e9;border-radius:10px;padding:12px;font-size:14px}.send{background:var(--green)}.field{width:100%;padding:11px;border:1px solid #d7e0e9;border-radius:10px;margin:6px 0 12px;font-size:14px}.cta{display:block;text-align:center;background:var(--green);color:white;text-decoration:none;padding:12px;border-radius:11px;font-weight:bold;margin-top:12px}.notice{font-size:12px;color:#718096;line-height:1.5;margin-top:12px}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.chat{min-height:520px}.wrap{margin:8px auto;padding:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <div class="tag">INNOVATE • AUTOMATE • GROW TOGETHER</div>
+    <h1>OWN DIGITAL GROUP OF COMPANIES</h1>
+    <p>Welcome! Chat with our Student Assistant for courses, fees and joining guidance.</p>
+  </header>
+  <main class="layout">
+    <section class="panel">
+      <h2>Our Training Plans</h2>
+      <div class="plan"><strong>1. AI Tools & Working Automation</strong><div class="price">Rs. 350 / first 7 days</div><div class="muted">Regular annual plan: Rs. 650</div></div>
+      <div class="plan"><strong>2. Social Media Automation</strong><div class="price">Rs. 250 / first 7 days</div><div class="muted">Regular annual plan: Rs. 500</div></div>
+      <div class="plan"><strong>3. MS Office Automation</strong><div class="price">Rs. 550 / first 7 days</div><div class="muted">Regular annual plan: Rs. 1,100</div></div>
+      <p class="muted">Selected additional services and benefits may be provided free. Exact inclusions will be explained by the admin.</p>
+      <div class="notice">The 7-day introductory fee and annual plan fee are shown separately. Please confirm the renewal/payment terms with the admin before paying.</div>
+    </section>
+    <section class="chat">
+      <h2>🤖 OWN AI Student Assistant</h2>
+      <div class="messages" id="messages" aria-live="polite"></div>
+      <div class="quick" id="quick"></div>
+      <div class="composer">
+        <input id="reply" placeholder="Type your question..." autocomplete="off">
+        <button class="send" id="send">Send</button>
+      </div>
+      <div class="notice">Smart guided assistant: answers common questions about our courses, fees and joining. For questions outside its saved information, it can connect you to the admin. A live AI model is not connected yet.</div>
+    </section>
+  </main>
+  <section class="panel" style="margin-top:16px">
+    <h2>Student Joining & Payment Request</h2>
+    <p class="muted">Fill in your details. WhatsApp will open with your request; attach your payment screenshot in WhatsApp before sending.</p>
+    <form id="joinForm">
+      <input class="field" id="name" required placeholder="Your full name">
+      <input class="field" id="phone" required placeholder="Your WhatsApp number">
+      <select class="field" id="course" required>
+        <option value="">Select a course</option>
+        <option>AI Tools & Working Automation — Rs. 350 / first 7 days</option>
+        <option>Social Media Automation — Rs. 250 / first 7 days</option>
+        <option>MS Office Automation — Rs. 550 / first 7 days</option>
+      </select>
+      <input class="field" id="proof" type="file" accept="image/*">
+      <button class="send" type="submit">Continue to WhatsApp Admin</button>
+    </form>
+    <p class="notice">Payment number: <b id="paymentNumber">To be added by company admin</b>. Do not pay until the official payment number is confirmed.</p>
+  </section>
+</div>
+<script>
+// COMPANY SETUP: replace these two values before publishing.
+// Use international format without + or spaces, e.g. 923001234567.
+const ADMIN_WHATSAPP = "923122163654";
+const PAYMENT_NUMBER = "00300115143576";
+const BANK_NAME = "Meezan Bank";
+const ACCOUNT_NAME = "Muhammad Rafeeq";
+document.getElementById("paymentNumber").textContent = `${BANK_NAME} | ${ACCOUNT_NAME} | ${PAYMENT_NUMBER}`;
+
+const messages=document.getElementById("messages"), quick=document.getElementById("quick"), reply=document.getElementById("reply");
+function add(text,who="bot"){const b=document.createElement("div");b.className="bubble "+who;b.textContent=text;messages.appendChild(b);messages.scrollTop=messages.scrollHeight}
+function choices(items){quick.innerHTML="";items.forEach(x=>{const b=document.createElement("button");b.textContent=x;b.onclick=()=>handle(x);quick.appendChild(b)})}
+function menu(){choices(["AI Tools & Automation","Social Media Automation","MS Office Automation","Joining & Payment","Talk to Admin"])}
+function normalize(value){
+ return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+  .replace(/[^a-z0-9\u0600-\u06ff\s]/g," ").replace(/\s+/g," ").trim();
+}
+function has(text, words){return words.some(word=>text.includes(word));}
+function answerQuestion(question){
+ const q=normalize(question);
+ if(has(q,["salam","assalam","hello","hi","hey","aoa","aslam o alaikum","السلام"]))
+  return "Wa Alaikum Assalam! 👋 OWN DIGITAL GROUP mein khush aamdeed. Aap courses, fees, classes, skills ya admission ke bare mein kuch bhi pooch sakte hain.";
+ if(has(q,["thank","thanks","shukriya","jazak","meherbani"]))
+  return "You're welcome! 😊 OWN DIGITAL GROUP se rabta karne ka shukriya. Kya aap kisi course ya admission ke bare mein mazeed maloomat chahte hain?";
+ if(has(q,["who are you","your name","kon ho","kaun ho","ap kon","aap kon","company","own digital","about us","introduce"]))
+  return "Main OWN DIGITAL GROUP ka Student Assistant hoon. Main students ko hamare training plans, fees aur joining process ke bare mein guide karta hoon.";
+ if(has(q,["course","courses","training","plan","plans","program","programs","kya sikh","what teach","available"]))
+  return "Hamare 3 training plans hain:\n\n1. AI Tools & Working Automation — Rs. 350 first 7 days; regular annual plan Rs. 650.\n2. Social Media Automation — Rs. 250 first 7 days; regular annual plan Rs. 500.\n3. MS Office Automation — Rs. 550 first 7 days; regular annual plan Rs. 1,100.\n\nAap kis course ki details chahte hain?";
+ if(has(q,["fee","fees","price","cost","kitne paise","kitni fee","charges","payment amount","rate","rs "]))
+  return "Hamari displayed fees ye hain:\n• AI Tools & Working Automation: Rs. 350 / first 7 days; annual plan Rs. 650.\n• Social Media Automation: Rs. 250 / first 7 days; annual plan Rs. 500.\n• MS Office Automation: Rs. 550 / first 7 days; annual plan Rs. 1,100.\n\nRenewal aur payment terms admin se confirm kar lein.";
+ if(has(q,["ai tools","artificial intelligence","chatgpt","automation","ai course"]))
+  return "AI Tools & Working Automation mein AI tools ka use aur practical workflows seekhne ki guidance di jati hai. Introductory fee: Rs. 350 first 7 days. Regular annual plan: Rs. 650.";
+ if(has(q,["social media","youtube","instagram","facebook","tiktok","reels","shorts","content creation"]))
+  return "Social Media Automation mein YouTube, Instagram, Facebook aur TikTok management/automation ki training shamil hai. Introductory fee: Rs. 250 first 7 days. Regular annual plan: Rs. 500.";
+ if(has(q,["office","ms word","microsoft word","excel","powerpoint","ppt","word"]))
+  return "MS Office Automation mein Microsoft Word, Excel aur PowerPoint ki practical training aur projects shamil hain. Introductory fee: Rs. 550 first 7 days. Regular annual plan: Rs. 1,100.";
+ if(has(q,["join","admission","register","registration","enroll","enrol","apply","form","dakhla"]))
+  return "Join karne ke liye page par 'Student Joining & Payment Request' form fill karein. Apna naam, WhatsApp number aur course select karein, phir 'Continue to WhatsApp Admin' dabayein. Admin payment aur admission process guide karega.";
+ if(has(q,["bank","account number","account name","meezan","payment details","where pay","kahan pay","transfer"]))
+  return `Payment details:\n🏦 Bank: ${BANK_NAME}\n👤 Account Name: ${ACCOUNT_NAME}\n📞 Account Number: ${PAYMENT_NUMBER}\n\nPayment karne se pehle admin se details confirm kar lein. Screenshot WhatsApp par manually attach karna hoga. Admission payment verification ke baad confirm hoga.`;
+ if(has(q,["screenshot","receipt","proof","payment proof"]))
+  return "Payment screenshot joining form mein select kar sakte hain. WhatsApp khulne ke baad screenshot ko chat mein manually attach karke admin ko send karein. Website file screenshot ko automatically WhatsApp par attach nahi kar sakti.";
+ if(has(q,["online","physical","class","classes","timing","schedule","time","when","kab","where","location","address"]))
+  return "Classes ke exact mode, schedule, timing aur location ki confirmation admin se lein. Main is waqt verified class timetable ya location provide nahi kar sakta. 'Talk to Admin' ya joining form use karein.";
+ if(has(q,["certificate","certification","certificate milega"]))
+  return "Certificate ke bare mein abhi website par confirmed policy available nahi hai. Please admin se certificate availability aur conditions confirm karein.";
+ if(has(q,["refund","cancel","cancellation","wapas paisay"]))
+  return "Refund aur cancellation policy website par specify nahi ki gayi. Payment se pehle admin se written confirmation lein.";
+ if(has(q,["age","umar","class 9","student","beginner","experience","qualification","eligibility","eligible"]))
+  return "Eligibility, age requirement aur prior experience ke bare mein website par confirmed rules available nahi hain. Apni details admin ko WhatsApp par bhej kar confirmation lein.";
+ if(has(q,["admin","contact","whatsapp","phone number","call","rabta"]))
+  return `Admin se WhatsApp par rabta karein: https://wa.me/${ADMIN_WHATSAPP}`;
+ if(has(q,["help","madad","support","problem","issue"]))
+  return "Main courses, fees aur joining ke bare mein guide kar sakta hoon. Agar aapka masla specific hai to apna sawal thora detail se likhein ya Admin se WhatsApp par rabta karein: https://wa.me/"+ADMIN_WHATSAPP;
+ return "Aapka sawal samajhne ki koshish ki, lekin meri saved information mein iska verified jawab nahi hai. Main ghalat information nahi dena chahta. Admin se yahan WhatsApp par pooch sakte hain: https://wa.me/"+ADMIN_WHATSAPP+"\n\nAap courses, fees, AI Tools, Social Media Automation, MS Office ya admission ke bare mein mujhse pooch sakte hain.";
+}
+function handle(t){
+ add(t,"user");
+ add(answerQuestion(t));
+ menu();
+}
+document.getElementById("send").onclick=()=>{const v=reply.value.trim();if(v){handle(v);reply.value=""}};
+reply.addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("send").click()});
+add("Assalamualaikum! 👋 Welcome to OWN DIGITAL GROUP. Main aapka Student Assistant hoon. Aap kis course ya service ke bare mein maloomat chahte hain?");
+menu();
+document.getElementById("joinForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const name=document.getElementById("name").value.trim(), phone=document.getElementById("phone").value.trim(), course=document.getElementById("course").value, file=document.getElementById("proof").files[0];
+ const text=`Assalamualaikum OWN DIGITAL GROUP Admin!\nI want to join.\nName: ${name}\nStudent WhatsApp: ${phone}\nSelected plan: ${course}\nBank: ${BANK_NAME}\nAccount name: ${ACCOUNT_NAME}\nAccount number: ${PAYMENT_NUMBER}\nPayment screenshot: ${file?"I have selected a screenshot; I will attach it manually in this WhatsApp chat.":"Not attached yet."}\nPlease guide me with the official payment and verification process.`;
+ 
+ window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(text)}`,"_blank");
+});
+</script>
+</body>
+</html>
